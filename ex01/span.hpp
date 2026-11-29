@@ -15,11 +15,18 @@ public:
     ~Span();
 
     void addNumber(int n);
+	void addRange(int start, int end, size_t amount);
+	void addRandom(unsigned int amount);
     int shortestSpan() const;
     int longestSpan() const;
+
+	int getAtIndex(size_t i) const;
+	size_t getSize() const;
+
 };
 
 
+std::ostream&	operator<<(std::ostream& o, const Span& ref);
 /*
  * Longest span is just the max - min
  *

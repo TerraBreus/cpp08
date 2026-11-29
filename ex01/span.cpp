@@ -1,3 +1,4 @@
+#include <cmath>
 #include "span.hpp"
 #include <iostream>
 #include <algorithm>
@@ -33,6 +34,26 @@ int		Span::longestSpan() const {
 	return (max - min);
 }
 
+void	Span::addRange(int start, int end, size_t amount) {
+	if (amount > abs(end - start))
+		throw (std::logic_error("Cannot have `int stepsize` smaller than 1"));
+
+	int stepsize = abs(end-start) / amount;
+
+	// Just wanted to use the ternary operator for once.
+	// I am aware a simple if statement is better
+	stepsize = (start > end) ? -stepsize : stepsize ;
+	for (size_t i = 0; i < amount; i++)
+		addNumber(start + (i * stepsize));
+}
+
+void	Span::addRandom(unsigned int amount)
+{
+	srand(time(nullptr));
+	for (size_t i = 0; i < amount; i ++)
+		addNumber(rand());
+}
+
 Span::Span(unsigned int n) : _maxSize(n) {};
 
 Span&	Span::operator=(const Span& other) {
@@ -44,8 +65,26 @@ Span&	Span::operator=(const Span& other) {
 	return (*this);
 };
 
+int	Span::getAtIndex(size_t i) const {
+	if (i >= _numbers.size())
+		throw (std::overflow_error("Out of Index"));
+	return (_numbers[i]);
+}
+
+size_t Span::getSize() const {
+	return _numbers.size();
+}
+
 Span::Span(const Span& other){
 	*this = other;
 }
 
 Span::~Span() {};
+
+std::ostream&	operator<<(std::ostream& o, const Span& ref) {
+	for (size_t i = 0; i < ref.getSize(); i++) {
+		std::cout << ref.getAtIndex(i) << std::endl;
+	}
+	return (o);
+}
+
