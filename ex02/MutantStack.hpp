@@ -30,11 +30,14 @@ class MutantStack : public std::stack<T> {
 		// typedef allows us to write `iterator` instead of
 		// std::deque<T>::iterator. So it is just writing an
 		// alias. 		
-		typedef typename std::deque<T>::iterator	iterator;
+		typedef typename std::stack<T>::container_type::iterator iterator;
 		// typename in this context, is used to work with the
 		// iterator even though the template T has not been 
 		// defined yet.
+		typedef typename std::stack<T>::container_type::const_iterator const_iterator;
 
+		typedef typename std::stack<T>::container_type::reverse_iterator reverse_iterator;
+		typedef typename std::stack<T>::container_type::const_reverse_iterator const_reverse_iterator;
 		// You need to use `this` in order for the compiler
 		// to understand where the container `c` is defined.
 		iterator begin() {
@@ -49,4 +52,23 @@ class MutantStack : public std::stack<T> {
 		iterator end() {
 			return (std::stack<T>::c.end());
 		}
+		const_iterator begin() const {
+			return (this->c.begin());
+		}
+		const_iterator end() const {
+			return (this->c.end());
+		}
+		reverse_iterator rbegin() {
+			return (this->c.rbegin());
+		}
+		reverse_iterator rend() {
+			return (this->c.rend());
+		}
+		const_reverse_iterator rbegin() const {
+			return (this->c.rbegin());
+		}
+		const_reverse_iterator rend() const {
+			return (this->c.rend());
+		}
+
 };
