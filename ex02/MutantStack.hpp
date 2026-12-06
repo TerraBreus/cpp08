@@ -33,4 +33,19 @@ class MutantStack : public std::stack<T> {
 		// typename in this context, is used to work with the
 		// iterator even though the template T has not been 
 		// defined yet.
+
+		// You need to use `this` in order for the compiler
+		// to understand where the container `c` is defined.
+		iterator begin() {
+			return (this->c.begin());
+		}
+		// The other approach: 
+		// Container is protected and inherited from whatever
+		// std::stack is wrapping around (std::deque by default)
+		// Thus `c` is not defined in the first layer. By 
+		// specifying the base class, you can clarify for the 
+		// compiler where this `c` container is declared.
+		iterator end() {
+			return (std::stack<T>::c.end());
+		}
 };
