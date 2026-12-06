@@ -11,6 +11,13 @@
  *
  * So the idea is to add these iterators that can 
  * return to the element in the stack (?)
+ *
+ * Technically, using std::deque is "wrong" and you need to specify which container
+ * you are using by calling the std::stack::container_type(::iterator)
+ * I don't think it is wrong if you know that by default, std::stack wraps around
+ * std::deque. It is BETTER to use the container, but not wrong (I would say)
+ * but so technically, this also works:
+ * typedef typename std::deque<T>::iterator	iterator;
  */
 template<typename T>
 class MutantStack : public std::stack<T> {
@@ -23,6 +30,11 @@ class MutantStack : public std::stack<T> {
 		MutantStack(MutantStack& other) {*this = other;};
 		MutantStack&	operator=(MutantStack& other) {
 			if (this != &other) {
+				// Here, I believe we do need to very
+				// specifically state we want the
+				// assignment operator from the std::stack<T>
+				// because `this` now also has its unique
+				// assignment operator.
 				std::stack<T>::operator=(other);
 			}
 			return (*this);
