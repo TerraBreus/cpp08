@@ -1,5 +1,6 @@
 #pragma once
 #include <stack>
+#include <deque>
 
 /*
  * std::stack is really a std::deque (or could technically als be vector orsmth)
