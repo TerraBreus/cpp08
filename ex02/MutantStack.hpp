@@ -26,4 +26,11 @@ class MutantStack : public std::stack<T> {
 			}
 			return (*this);
 		}
+		// typedef allows us to write `iterator` instead of
+		// std::deque<T>::iterator. So it is just writing an
+		// alias. 		
+		typedef typename std::deque<T>::iterator	iterator;
+		// typename in this context, is used to work with the
+		// iterator even though the template T has not been 
+		// defined yet.
 };
