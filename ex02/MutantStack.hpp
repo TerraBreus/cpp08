@@ -16,4 +16,14 @@ class MutantStack : public std::stack<T> {
 	public :
 		MutantStack() {};
 		~MutantStack() {};
+		// note that we don't have to redefine
+		// what kind of MutantStack we want to have
+		// (as in, what template it will use.
+		MutantStack(MutantStack& other) {*this = other;};
+		MutantStack&	operator=(MutantStack& other) {
+			if (this != &other) {
+				std::stack<T>::operator=(other);
+			}
+			return (*this);
+		}
 };
