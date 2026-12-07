@@ -27,8 +27,8 @@ class MutantStack : public std::stack<T> {
 		// note that we don't have to redefine
 		// what kind of MutantStack we want to have
 		// (as in, what template it will use.
-		MutantStack(MutantStack& other) {*this = other;};
-		MutantStack&	operator=(MutantStack& other) {
+		MutantStack(const MutantStack& other) {*this = other;};
+		MutantStack&	operator=(const MutantStack& other) {
 			if (this != &other) {
 				// Here, I believe we do need to very
 				// specifically state we want the
