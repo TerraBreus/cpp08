@@ -54,7 +54,6 @@ void Span::addRandom(unsigned int amount, unsigned int max) {
 }
 void	Span::addRandom(unsigned int amount)
 {
-	srand(time(nullptr));
 	for (size_t i = 0; i < amount; i ++)
 		addNumber(rand());
 }
