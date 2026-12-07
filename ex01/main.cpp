@@ -94,4 +94,18 @@ int main(void)
 	catch (std::exception& e) {
 		std::cout << e.what() << std::endl;
 	}
+	// Change this if you want to do more
+	int hier = 10000;
+	Span nw(hier);
+	nw.addRandom(hier);
+	try {
+		std::cout << "bomba 10000 numbers because subject is a tiny weeny annoying ant lover" << std::endl;
+		std::cout << nw.longestSpan() << std::endl;
+		std::cout << nw.shortestSpan() << std::endl;
+		nw.addRandom(1);
+	}
+	catch (std::exception& e) {
+		std::cout << "\033[031mERROR: \033[0m";
+		std::cout << e.what() << std::endl;
+	}
 }
