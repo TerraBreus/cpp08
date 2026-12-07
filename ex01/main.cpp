@@ -95,11 +95,11 @@ int main(void)
 		std::cout << e.what() << std::endl;
 	}
 	// Change this if you want to do more
-	int hier = 10000;
+	int hier = INT_MAX / 1000;
 	Span nw(hier);
 	nw.addRandom(hier);
 	try {
-		std::cout << "bomba 10000 numbers because subject is a tiny weeny annoying ant lover" << std::endl;
+		std::cout << "bomba numbers because subject is a tiny weeny annoying ant lover" << std::endl;
 		std::cout << nw.longestSpan() << std::endl;
 		std::cout << nw.shortestSpan() << std::endl;
 		nw.addRandom(1);
