@@ -1,10 +1,10 @@
 NAME := easyfind
-FLAGS := -Wall -Wextra -Werror -std=c++98
+FLAGS := -Wall -Wextra -Werror -std=c++11
 CPP = c++
 
 all : $(NAME)
 
-$(NAME) : 
+$(NAME) : main.cpp
 	$(CPP) $(FLAGS) main.cpp -o $@
 
 clean : 
