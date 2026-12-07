@@ -1,4 +1,5 @@
 #include "span.hpp"
+#include <limits.h>
 #include <iostream>
 #include <random>
 #include <time.h>
@@ -79,6 +80,18 @@ int main(void)
 	}
 	catch (std::exception& e) {
 		std::cout << "\033[031mERROR: \033[0m";
+		std::cout << e.what() << std::endl;
+	}
+	Span ht(3);
+	ht.addNumber(INT_MAX);
+	ht.addNumber(INT_MIN);
+	try {
+		std::cout << "\033[035mLongest Span: \033[0m";
+		std::cout << ht.longestSpan() << std::endl;
+		std::cout << "\033[035mShortest Span: \033[0m";
+		std::cout << ht.shortestSpan() << std::endl;
+	}
+	catch (std::exception& e) {
 		std::cout << e.what() << std::endl;
 	}
 }
