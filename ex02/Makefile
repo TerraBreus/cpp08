@@ -4,7 +4,7 @@ COMP := c++
 
 SRC := main.cpp 
 
-OBJ := $(SRC:%.cpp = %.o)
+OBJ := $(SRC:%.cpp=%.o)
 
 all : $(NAME)
 
