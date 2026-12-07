@@ -17,6 +17,7 @@ public:
     void addNumber(int n);
 	void addRange(int start, int end, size_t amount);
 	void addRandom(unsigned int amount);
+	void addRandom(unsigned int amount, unsigned int max);
     int shortestSpan() const;
     int longestSpan() const;
 

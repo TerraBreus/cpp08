@@ -47,6 +47,11 @@ void	Span::addRange(int start, int end, size_t amount) {
 		addNumber(start + (i * stepsize));
 }
 
+
+void Span::addRandom(unsigned int amount, unsigned int max) {
+	for (size_t i = 0; i < amount; i ++)
+		addNumber(rand()%max);
+}
 void	Span::addRandom(unsigned int amount)
 {
 	srand(time(nullptr));
