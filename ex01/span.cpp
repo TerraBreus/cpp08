@@ -35,7 +35,7 @@ int		Span::longestSpan() const {
 }
 
 void	Span::addRange(int start, int end, size_t amount) {
-	if (amount > abs(end - start))
+	if (amount > static_cast<size_t>(abs(end - start)))
 		throw (std::logic_error("Cannot have `int stepsize` smaller than 1"));
 
 	int stepsize = abs(end-start) / amount;
