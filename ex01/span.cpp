@@ -1,4 +1,5 @@
 #include <cmath>
+#include <climits>
 #include "span.hpp"
 #include <iostream>
 #include <algorithm>
@@ -9,29 +10,29 @@ void	Span::addNumber(int n) {
 	_numbers.push_back(n);
 }
 
-int		Span::shortestSpan() const {
+unsigned int		Span::shortestSpan() const {
 	if (_numbers.size() < 2)
 		throw (std::logic_error("Cannot have span if size is smaller than 2 (two)."));
 	std::vector<int> copy = _numbers;
 	std::sort(copy.begin(), copy.end());
 
-	int min_span = -1;
+	unsigned int min_span = UINT_MAX;
 	std::vector<int>::const_iterator it;
 	for (it = copy.begin() + 1; it != copy.end(); it++) {
-		int step = *it - *(it - 1);
-		if (step < min_span || min_span == -1)
+		unsigned int step = static_cast<unsigned int>(*it) - static_cast<unsigned int>(*(it - 1));
+		if (step < min_span)
 			min_span = step;
 	}
 
 	return (min_span);
 }
 
-int		Span::longestSpan() const {
+unsigned int		Span::longestSpan() const {
 	if (_numbers.size() < 2)
 		throw (std::logic_error("Cannot have span if size is smaller than 2 (two)."));
 	int max = *std::max_element(_numbers.begin(), _numbers.end());
 	int min = *std::min_element(_numbers.begin(), _numbers.end());
-	return (max - min);
+	return (static_cast<unsigned int>(max) - static_cast<unsigned int>(min));
 }
 
 void	Span::addRange(int start, int end, size_t amount) {

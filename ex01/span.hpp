@@ -18,8 +18,8 @@ public:
 	void addRange(int start, int end, size_t amount);
 	void addRandom(unsigned int amount);
 	void addRandom(unsigned int amount, unsigned int max);
-    int shortestSpan() const;
-    int longestSpan() const;
+    unsigned int shortestSpan() const;
+    unsigned int longestSpan() const;
 
 	int getAtIndex(size_t i) const;
 	size_t getSize() const;
