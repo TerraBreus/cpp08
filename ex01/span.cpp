@@ -35,16 +35,13 @@ int		Span::longestSpan() const {
 }
 
 void	Span::addRange(int start, int end, size_t amount) {
-	if (amount > static_cast<size_t>(abs(end - start)))
-		throw (std::logic_error("Cannot have `int stepsize` smaller than 1"));
-
-	int stepsize = abs(end-start) / amount;
+	float stepsize = static_cast<float>(abs(end-start)) / amount;
 
 	// Just wanted to use the ternary operator for once.
 	// I am aware a simple if statement is better
 	stepsize = (start > end) ? -stepsize : stepsize ;
 	for (size_t i = 0; i < amount; i++)
-		addNumber(start + (i * stepsize));
+		addNumber(start + static_cast<int>((i * stepsize)));
 }
 
 
