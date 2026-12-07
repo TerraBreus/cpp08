@@ -35,6 +35,8 @@ int		Span::longestSpan() const {
 }
 
 void	Span::addRange(int start, int end, size_t amount) {
+	if (amount == 0)
+		throw (std::logic_error("Divide by zero"));
 	float stepsize = static_cast<float>(abs(end-start)) / amount;
 
 	// Just wanted to use the ternary operator for once.
@@ -44,11 +46,11 @@ void	Span::addRange(int start, int end, size_t amount) {
 		addNumber(start + static_cast<int>((i * stepsize)));
 }
 
-
 void Span::addRandom(unsigned int amount, unsigned int max) {
 	for (size_t i = 0; i < amount; i ++)
 		addNumber(rand()%max);
 }
+
 void	Span::addRandom(unsigned int amount)
 {
 	for (size_t i = 0; i < amount; i ++)
